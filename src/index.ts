@@ -8,6 +8,7 @@ import {
   ItalicReg,
   OlReg,
   TaskReg,
+  TaskKeywordReg,
   UlReg,
   DelReg,
   inlineCodeReg,
@@ -31,7 +32,7 @@ export default class Mdps {
   };
   private notMatch: boolean = false;
   public parse(mdContent: string) {
-    const allLine = mdContent.split(/\n/);
+    const allLine = mdContent.split(/\r?\n/);
     let execInfo = null;
     lineCycle:
     while (allLine.length) {
@@ -77,7 +78,7 @@ export default class Mdps {
       }
 
       // task
-      execInfo = TaskReg.exec(currentLine);
+      execInfo = TaskReg.exec(currentLine) || TaskKeywordReg.exec(currentLine);
       if (execInfo) {
         this.formatTask(execInfo);
         continue;
@@ -169,13 +170,14 @@ export default class Mdps {
   }
 
   private formatTask(taskInfo: string[]) {
+    const [, indent, marker, text] = taskInfo;
     this.insertToResult({
       type: ItemType.Task,
-      level: taskInfo[1].length,
+      level: indent.length,
       childs: [{
         type: ItemType.Item,
-        complete: !!(taskInfo[2] || '').replace(/\s/g, ''),
-        childs: [this.formatLine(taskInfo[3])],
+        complete: marker.toLowerCase() === 'done' || /x/i.test(marker),
+        childs: [this.formatLine(text)],
       }],
     });
   }
