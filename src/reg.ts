@@ -9,7 +9,9 @@ export const HrReg = /^\s*---\s*$/;
 export const ItalicReg = /_([^_].*?)_|\*([^\*].*?)\*/g;
 export const ImgAndLinkReg = /!\[([^\[\(]*)\]\((.*?)\)|\[([^\[\(]*)\]\((.*?)\)/g;
 export const OlReg = /^(\s*)\d+\.\s+(.*)$/;
-export const TaskReg = /^(\s*)-\s+\[(\s+|\s*x\s*)\]\s+(.*)$/;
+// Both task forms capture indentation, the status marker and the task text.
+export const TaskReg = /^(\s*)(?:[-+*]\s+)?(\[\s*(?:x\s*)?\]|【\s*(?:x\s*)?】)\s+(.*)$/i;
+export const TaskKeywordReg = /^(\s*)(?:[-+*]\s+)?(todo|done)(?:\s*[:：]\s*|\s+)(.*)$/i;
 export const UlReg = /^(\s*)[-+\*]\s+(.*)$/;
 export const DelReg = /~~([^~].*?)~~/g;
 export const SubReg = /~([^~]+)~/g;
